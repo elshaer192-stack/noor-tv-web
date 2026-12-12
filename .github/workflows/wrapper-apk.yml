@@ -22,7 +22,7 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: tv-wrapper-v1
-          name: نور TV — أندرويد TV
+          tag_name: tv-wrapper-v${{ github.run_number }}
+          name: نور TV — أندرويد TV v1.1
           body: تطبيق صغير بيفتح نور TV نسخة الويب على أندرويد TV. ثبّته مرة واحدة وهيفضل أيقونة على الشاشة الرئيسية.
           files: noor-tv-web-androidtv.apk
