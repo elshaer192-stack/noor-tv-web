@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-tv-platform="web">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#191919">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="نور TV">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; media-src 'self' https: http: blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>نور TV</title>
+<link id="inert-style" rel="stylesheet" href="css/compat-inert.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme-v2.css">
+<link rel="stylesheet" href="css/landscape.css">
+</head>
+<body>
+
+<div id="app-shell"><div id="pin-shell">
+<!-- Update banner -->
+<div id="update-banner" class="update-banner hidden">
+  <span id="update-text">يوجد تحديث جديد</span>
+  <button id="update-btn">تحميل</button>
+</div>
+
+<!-- Home / sections -->
+<header class="topbar">
+  <div class="brand"><b class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></b> <span id="brand-name"><span class="tayar-ar">نور</span> <bdi>TV</bdi></span></div>
+  <span id="view-title" class="live-title" aria-live="polite"></span><button id="top-home" class="btn ghost hidden" type="button">الرئيسية</button>
+</header>
+
+<div class="tabs-frame hidden" id="sub-navigation">
+<nav class="tabs" aria-label="أقسام التطبيق">
+  <button class="tab active" data-view="home"><span aria-hidden="true" class="nav-icon">⌂</span><span>الرئيسية</span></button>
+  <button class="tab" data-view="live"><span aria-hidden="true" class="nav-icon">▣</span><span>مباشر</span></button>
+  <button class="tab" data-view="movies"><span aria-hidden="true" class="nav-icon">▤</span><span>أفلام</span></button>
+  <button class="tab" data-view="series"><span aria-hidden="true" class="nav-icon">▥</span><span>مسلسلات</span></button>
+  <button class="tab" data-view="favorites"><span aria-hidden="true" class="nav-icon">☆</span><span>المفضلة</span></button>
+  <button class="tab" data-view="search"><span aria-hidden="true" class="nav-icon">⌕</span><span>بحث</span></button>
+  <button class="tab" data-view="epg"><span aria-hidden="true" class="nav-icon">▦</span><span>دليل القنوات</span></button>
+  <button class="tab" data-view="settings"><span aria-hidden="true" class="nav-icon">⚙</span><span>الإعدادات</span></button>
+</nav>
+</div>
+
+<main id="main">
+
+  <!-- Empty state -->
+  <section id="empty-state" class="tile-home">
+  <div class="home-states">
+    <section><h2>تفعيل نور TV</h2><p><strong id="trial-chip">جارٍ التحقق…</strong><span id="license-duration"></span><button id="activation-open" class="btn ghost hidden" type="button">إدخال كود</button></p></section>
+    <section><h2>اشتراك القنوات</h2><p><strong id="provider-name">مفيش قائمة مضافة</strong><span id="provider-state"></span><span id="provider-duration"></span></p></section>
+  </div>
+  <div hidden><div id="home-rails" class="home-rails hidden"><section id="rail-recent-box" class="hidden"><h3>كمّل من حيث وقفت</h3><div class="rail" id="rail-recent"></div></section><section id="rail-fav-box" class="hidden"><h3>المفضلة</h3><div class="rail" id="rail-fav"></div></section><section id="rail-live-box" class="hidden"><h3>قنوات مباشرة</h3><div class="rail" id="rail-live"></div></section></div></div>
+  <div class="home-tiles"><button type="button" class="home-tile" data-home-view="live" id="tile-live"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="19" rx="4"/><path d="M12 29h8M14 11l7 4-7 4z"/></svg></span><strong>بث مباشر</strong></button><button type="button" class="home-tile" data-home-view="movies" id="tile-movies"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h24v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V13Zm0 0L3 8l23-5 1 5L4 13Zm6-7 4 4m5-6 4 4M4 18h24"/></svg></span><strong>أفلام</strong></button><button type="button" class="home-tile" data-home-view="series" id="tile-series"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="22" height="17" rx="3"/><path d="M24 5H6a3 3 0 0 0-3 3v12m13-6 6 4-6 3z"/></svg></span><strong>مسلسلات</strong></button><div class="home-tile noor-tile" aria-label="قريبًا: نور بث مباشر"><span aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 10C12 6 7 6 4 8v15c5-2 9-1 12 2 3-3 7-4 12-2V8c-3-2-8-2-12 2v15"/></svg></span><small>قريبًا</small><strong>نور بث مباشر</strong></div></div>
+  <div class="home-tools"><button type="button" id="btn-refresh">↻ تحديث القائمة</button><button type="button" id="btn-manage">الاشتراكات</button><button type="button" data-home-view="favorites">المفضلة</button><button type="button" data-home-view="search">بحث</button><button type="button" id="btn-settings">الإعدادات</button><button type="button" id="btn-add-first" class="btn primary">إضافة اشتراك</button></div>
+  <footer class="home-footer"><span>معرّف الجهاز: <bdi id="home-device">غير متاح</bdi></span><span>نور TV مشغّل فقط. مفيش قنوات مدمجة.</span></footer>
+  </section>
+  <section id="view-radio" class="view hidden"><h2>راديو</h2><div class="cat-row" id="radio-cats"></div><div class="grid" id="radio-grid"></div></section>
+  <section id="view-epg" class="view hidden"><h2>دليل القنوات</h2><p class="hint" id="guide-instruction">اختار قناة عشان تشوف مواعيد البرامج.</p><div class="grid" id="guide-grid"></div></section>
+
+  <!-- Content views -->
+  <section id="view-live" class="view hidden">
+    <div class="cat-row" id="live-cats"></div>
+    <div class="grid" id="live-grid"></div><section id="live-preview"><header><strong>المعاينة</strong></header><div id="live-dock"><p id="live-pick">اختار قناة عشان تشوفها هنا</p><button type="button" id="live-full" class="icon-btn hidden" aria-label="تكبير الفيديو" title="تكبير الفيديو">⛶</button></div><div id="live-guide"><strong>دليل البرامج</strong><p id="live-guide-content">المواعيد بتظهر لما المزوّد يوفّرها.</p></div></section>
+  </section>
+
+  <section id="view-movies" class="view hidden">
+    <div class="cat-row" id="movies-cats"></div>
+    <div class="grid posters" id="movies-grid"></div>
+  </section>
+
+  <section id="view-series" class="view hidden">
+    <div class="cat-row" id="series-cats"></div>
+    <div class="grid posters" id="series-grid"></div>
+  </section>
+
+  <section id="view-favorites" class="view hidden">
+    <section id="recent-fav-section" class="hidden"><h2>آخر مشاهدة</h2><div class="rail" id="recent-fav-grid"></div></section>
+    <div class="grid" id="favorites-grid"></div>
+    <p class="hint" id="favorites-empty">لسه مفيش مفضلة. دوس على ☆ جنب أي قناة أو فيلم عشان تضيفه.</p>
+  </section>
+
+  <section id="view-search" class="view hidden">
+    <input type="search" id="search-input" class="search-input" placeholder="ابحث عن قناة أو فيلم أو مسلسل...">
+    <div class="grid" id="search-grid"></div>
+  </section>
+
+  <section id="view-settings" class="view hidden">
+    <div class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-label"><header><h2 id="settings-label" class="settings-title">الإعدادات</h2><button id="settings-close" class="btn ghost" type="button">إغلاق</button></header>
+    <div class="settings-panes"><section><h3>العرض والقائمة</h3>
+      <label>اللغة <select id="noor-language"><option id="language-ar" value="ar">العربية</option><option value="en">English</option></select></label>
+      <label><span>تحديث القائمة تلقائيًا <small>وقت استخدام التطبيق</small></span><select id="pref-refresh"><option value="daily">كل يوم</option><option value="manual">يدوي</option></select></label>
+      <label>ترتيب الأقسام <select id="pref-cats"><option value="source">حسب المصدر</option><option value="az">حسب الاسم</option></select></label>
+      <label>ترتيب المحتوى <select id="pref-items"><option value="source">حسب المصدر</option><option value="az">حسب الاسم</option></select></label>
+      <label>طريقة العرض <select id="pref-view"><option value="grid">شبكة</option><option value="list">قائمة</option><option value="compact">مضغوط</option></select></label>
+      <label>حجم البطاقات <select id="pref-size"><option value="sm">صغير</option><option value="md">وسط</option><option value="lg">كبير</option></select></label>
+      <label>تشغيل آخر قناة عند الفتح <select id="pref-last"><option value="off">متوقف</option><option value="on">مفعّل</option></select></label>
+      <label>الحركات السلسة <select id="pref-motion"><option value="on">شغالة</option><option value="off">متوقفة</option></select></label>
+    </section><section><h3>الخصوصية</h3><p class="pin-title">قفل التطبيق <span id="pin-state">متوقف</span></p><p class="hint">رقم سري على جهازك، مختلف عن كود تفعيل نور TV.</p><button type="button" id="pin-manage" class="btn primary">تعيين رقم سري</button><button type="button" id="pin-disable" class="btn ghost hidden">إيقاف القفل</button>
+    <div id="app-update-section" hidden><button id="app-check-update" class="btn ghost" type="button">التحقق من تحديث التطبيق</button><p id="app-update-status" role="status"></p></div>
+    <h3 class="section-title" id="playlist-heading">الاشتراكات</h3>
+    <div id="subs-list"></div>
+    <button class="btn primary" id="btn-add-sub">+ إضافة اشتراك جديد</button>
+    <div class="about-box">
+      <p>التطبيق مجرد مشغّل: بيعرض المحتوى من الاشتراك اللي انت بتضيفه بس، ومفيهوش أي مصادر مدمجة. كل بياناتك متخزنة على جهازك بس.</p>
+      <p class="version-line">الإصدار <span id="app-version">1.0.0</span></p>
+    </div>
+    </section></div></div>
+  </section>
+
+</main>
+
+<!-- Add subscription sheet -->
+<div id="sub-sheet" class="sheet-backdrop hidden">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <h3 id="sheet-title">إضافة اشتراك</h3>
+    <p class="sheet-copy">اختار الطريقة اللي مزوّد اشتراكك مديهالك. استخدم رابط HTTPS لو المزوّد بيدعمه.</p>
+    <div class="sub-type-row">
+      <button class="chip active" id="chip-xtream">Xtream Codes</button>
+      <button class="chip" id="chip-m3u">رابط M3U</button>
+    </div>
+    <div id="form-xtream">
+      <input id="x-name" class="field" placeholder="اسم الاشتراك (اختياري)">
+      <input id="x-server" class="field ltr" placeholder="رابط السيرفر مثل https://provider.example" inputmode="url">
+      <input id="x-user" class="field ltr" placeholder="اسم المستخدم" inputmode="text">
+      <div class="password-row"><input id="x-pass" class="field ltr" type="password" placeholder="كلمة السر" aria-label="كلمة السر" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button id="x-pass-toggle" type="button" aria-label="إظهار كلمة السر" aria-controls="x-pass" aria-pressed="false" class="btn ghost"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M3 3l18 18"/></svg></button></div>
+    </div>
+    <div id="form-m3u" class="hidden">
+      <input id="m-name" class="field" placeholder="اسم الاشتراك (اختياري)">
+      <input id="m-url" class="field ltr" placeholder="رابط ملف M3U" inputmode="url">
+    </div>
+    <label class="http-warning hidden" id="http-warning"><input type="checkbox" id="allow-http" disabled> نسخة التلفزيون بتحتاج رابط HTTPS.</label>
+    <div id="sub-error" class="error-line hidden"></div>
+    <div class="sheet-actions">
+      <button class="btn ghost" id="btn-cancel-sub">إلغاء</button>
+      <button class="btn primary" id="btn-save-sub">حفظ وفتح</button>
+    </div>
+  </div>
+</div>
+
+<!-- Player overlay -->
+<div id="full-player-host"></div>
+<div id="player-overlay" class="player-overlay hidden">
+  <div class="player-top">
+    <button id="player-back" class="icon-btn light" type="button" aria-label="رجوع"><span aria-hidden="true">→</span><span>رجوع</span></button>
+    <div class="player-title" id="player-title"></div>
+    <button id="player-prev" class="icon-btn light hidden" type="button" aria-label="القناة السابقة">⏮</button><button id="player-next" class="icon-btn light hidden" type="button" aria-label="القناة التالية">⏭</button><button id="player-aspect" class="icon-btn light" type="button" aria-label="أبعاد الصورة: تكبير خفيف">تكبير خفيف</button><button id="player-sleep" class="icon-btn light" type="button" aria-label="مؤقّت النوم">☾</button>
+    <label id="player-volume-wrap" aria-label="مستوى الصوت"><span aria-hidden="true">♫</span><input id="player-volume" type="range" min="0" max="100" value="100" step="5" aria-label="مستوى الصوت"></label>
+    <button id="player-tracks" class="icon-btn light" type="button" aria-label="الصوت والترجمة">♫</button><button id="player-fav" class="icon-btn light">☆</button>
+  </div>
+  <video id="video" playsinline controls controlslist="nofullscreen"></video>
+  <button id="player-tap" type="button" class="hidden" aria-label="إظهار أدوات التشغيل"></button>
+  <div id="player-bottom">
+    <button type="button" id="player-compact" class="icon-btn hidden" aria-label="تصغير الفيديو" title="تصغير الفيديو">⛶</button>
+    <div id="epg-now" class="epg-now hidden"></div>
+    <div id="quick-channels" class="rail hidden" aria-label="التبديل السريع بين القنوات"></div>
+    <div id="player-transport" class="hidden" dir="ltr"><button id="player-toggle" class="icon-btn" type="button" aria-label="إيقاف مؤقت">Ⅱ</button><span id="player-clock" aria-hidden="true">0:00</span><input id="player-seek" type="range" min="0" max="0" step="1" aria-label="موضع التشغيل"><span id="player-length" aria-hidden="true">0:00</span></div>
+  </div>
+  <div id="player-loading" class="player-loading hidden">جاري التشغيل...</div>
+  <div id="player-error" class="player-error hidden"></div>
+  <div id="track-panel" class="track-panel hidden" role="group" aria-label="الصوت والترجمة"></div>
+  <div id="series-panel" class="series-panel hidden"></div>
+</div>
+
+</div></div>
+<div id="pin-gate" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pin-title"><form class="sheet" id="pin-form"><h3 id="pin-title">قفل التطبيق</h3><p id="pin-message" class="sheet-copy" aria-live="polite"></p><input id="pin-value" class="field ltr" type="password" inputmode="numeric" aria-label="الرقم السري" maxlength="8" autocomplete="off" required><div class="sheet-actions"><button type="button" id="pin-cancel" class="btn ghost">إلغاء</button><button id="pin-submit" class="btn primary">متابعة</button></div></form></div>
+<div id="activation-gate" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="activation-title">
+ <form class="sheet" id="activation-form">
+   <div class="activation-symbol" aria-hidden="true">◇</div>
+   <h3 id="activation-title">تفعيل نور TV</h3>
+   <p class="sheet-copy" id="activation-msg" aria-live="polite"></p>
+   <input class="field ltr" id="activation-code" aria-label="كود التفعيل" maxlength="80" autocomplete="off" placeholder="كود التفعيل">
+   <p class="sheet-copy">الكود مدى الحياة لجهاز واحد، ومش اشتراك قنوات.</p>
+   <p class="sheet-copy" id="activation-device-line" hidden>معرّف الجهاز: <bdi id="activation-device"></bdi></p><p class="sheet-copy" id="activation-sales" hidden>معندكش كود؟ واتساب المبيعات: <bdi id="activation-sales-number"></bdi></p>
+   <div class="sheet-actions"><button id="activation-close" class="btn ghost hidden" type="button">رجوع</button><button id="activation-retry" class="btn ghost" type="button">إعادة المحاولة</button><button id="activation-submit" class="btn primary">تفعيل</button></div>
+ </form>
+</div>
+<div id="activation-connection" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="activation-connection-title">
+ <div class="sheet">
+   <h3 id="activation-connection-title">الاتصال غير متاح</h3>
+   <p id="activation-connection-copy" class="sheet-copy">اتأكد من اتصال الإنترنت واضغط إعادة المحاولة.</p>
+   <div class="sheet-actions"><button id="activation-connection-retry" class="btn primary" type="button">إعادة المحاولة</button></div>
+ </div>
+</div>
+<div id="tv-id-consent" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tv-id-title"><div class="sheet"><h3 id="tv-id-title">معرّف التلفزيون</h3><p class="sheet-copy">نور TV بيستخدم بصمة رقمية من معرّف التلفزيون لتفعيل جهاز واحد. المعرّف الأصلي ما بيتبعتش.</p><div class="sheet-actions"><button id="tv-id-decline" class="btn ghost" type="button">مش دلوقتي</button><button id="tv-id-allow" class="btn primary" type="button">موافق</button></div></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="vendor/inert.min.js"></script>
+<script src="js/compat-runtime.js"></script>
+<script src="js/locale.js"></script>
+<script src="vendor/sha256.min.js"></script>
+<script src="js/tv-platform.js"></script>
+<script src="vendor/hls.min.js"></script>
+<script src="js/db.js"></script>
+<script src="js/sources.js"></script>
+<script src="js/epg.js"></script>
+<script src="js/player.js"></script>
+<script src="js/update.js"></script>
+<script src="js/preferences.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/app.js"></script>
+<script src="js/activation-config.js"></script>
+<script src="js/activation.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>
