@@ -16,7 +16,7 @@ jobs:
         with:
           gradle-version: '8.7'
       - name: Build debug APK
-        run: gradle assembleDebug -p wrapper --no-daemon
+        run: gradle assembleDebug --no-daemon
       - name: Rename APK
         run: cp wrapper/app/build/outputs/apk/debug/app-debug.apk noor-tv-web-androidtv.apk
       - name: Publish release
